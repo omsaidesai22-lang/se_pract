@@ -1,0 +1,82 @@
+Create Table Student10(
+StudentId INT PRIMARY KEY,
+StudentName VARCHAR (50),
+CourseID VARCHAR (50)
+);
+
+insert into Student10 (StudentId, StudentName, CourseId)
+values
+(101,'Asha','C1'),
+(102,'Rahul','C2'),
+(103,'Priya','C1'),
+(104,'Mohan','C3'),
+(105,'Neha','NULL');
+
+
+Select * from Student10;
+
+Create Table Course10(
+CourseId VARCHAR (10),
+CourseName VARCHAR (50)
+);
+
+
+insert into Course10 (CourseId, CourseName)
+values
+('C1','DatabaseSystems'),
+('C2','JavaProgramming'),
+('C4','CloudComputing');
+
+
+Select * from Course10;
+
+SELECT Student10.StudentID, Student10.StudentName, Course10.CourseName
+FROM Student10
+INNER JOIN Course10
+ON Student10.CourseID = Course10.CourseID;
+
+
+SELECT Student10.StudentName, Course10.CourseName
+FROM Student10
+LEFT JOIN Course10
+ON Student10.CourseID = Course10.CourseID;
+
+
+SELECT Student10.StudentName, Course10.CourseName
+FROM Student10
+RIGHT JOIN Course10
+ON Student10.CourseID = Course10.CourseID;
+
+
+SELECT Student10.StudentName, Course10.CourseName
+FROM Student10
+FULL OUTER JOIN Course10
+ON Student10.CourseID = Course10.CourseID;
+
+
+SELECT Student10.StudentName, Course10.CourseName
+FROM Student10
+CROSS JOIN Course10;
+
+
+
+Create Table employ11(
+empId INT PRIMARY KEY,
+empName VARCHAR (50),
+managerID integer 
+);
+
+insert into employ11 (empId, empName, managerId)
+values
+(1,'Amit',null),
+(2,'ravi',1),
+(3,'sneha',1),
+(4,'kiran',2);
+
+
+SELECT E.empName AS Employee,    
+M.empName AS Manager 
+FROM employ11 E 
+LEFT JOIN  employ11  M 
+ON E.managerId = M.empId;
+

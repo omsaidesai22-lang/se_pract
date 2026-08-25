@@ -1,0 +1,51 @@
+create table ScienceStudent (
+rollno int primary key,
+name varchar(50),
+course varchar(50)
+);
+
+insert into ScienceStudent (rollno,name,course)
+values
+(101, 'Amit', 'Physics'),
+(102, 'Priya', 'Chemistry'), 
+(103, 'Ravi', 'Biology'),
+(104,'Sneha', 'Mathematic');
+
+select *from ScienceStudent;
+
+create table CommerceStudent (
+rollno int primary key,
+name varchar(50),
+course varchar(50)
+);
+
+insert into CommerceStudent (rollno,name,course)
+values
+(201, 'neha', 'account'),
+(202, 'ravi', 'economics'), 
+(203, 'priya', 'business'),
+(204,'arjun', 'finance');
+
+select *from CommerceStudent;
+
+select name from ScienceStudent
+union
+select name from CommerceStudent;
+
+select name from ScienceStudent
+union all
+select name from CommerceStudent;
+
+
+select name from ScienceStudent
+intersect
+select name from CommerceStudent;
+
+select name from ScienceStudent
+except
+select name from CommerceStudent;
+
+
+
+
+
